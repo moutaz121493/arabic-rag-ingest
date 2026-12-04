@@ -1,0 +1,76 @@
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Virtual environment ─────────────────────────────────────
+# Never commit this. It contains absolute paths and compiled binaries
+# built for one machine; on the other machine it is worse than useless.
+# Recreate it from requirements.txt instead.
+.venv/
+venv/
+env/
+
+# ── Generated test fixtures ─────────────────────────────────
+# make_fixtures.py rebuilds these in seconds, and fixture_big.txt alone
+# is ~8.5 MB. Generated files do not belong in version control.
+tests/fixtures/
+
+# ── Your document corpus ────────────────────────────────────
+# Two reasons to keep documents out:
+#   1. Size — PDFs bloat the history permanently; git never forgets a blob.
+#   2. Rights — a published book is not yours to redistribute, even in a
+#      private repo. Keep the corpus in cloud storage or on a drive, and
+#      commit only the MEASUREMENTS taken from it.
+DocsToTest/
+corpus/
+uploads/
+*.pdf
+*.docx
+*.doc
+
+# Exception: the thesis documents themselves are yours, so keep them.
+!docs/**/*.docx
+!docs/**/*.pdf
+
+# ── Tool output ─────────────────────────────────────────────
+# Audit and OCR results ARE thesis data — but they belong in results/,
+# committed deliberately, not scattered at the repo root by a tool run.
+/*.csv
+/*.html
+ocr_baseline.csv
+corpus_audit.csv
+!results/*.csv
+
+# ── Models and caches ───────────────────────────────────────
+# bge-m3 alone is ~2.2 GB. These live in the HuggingFace cache, not here.
+models/
+*.gguf
+*.safetensors
+*.traineddata
+.cache/
+
+# ── Databases and volumes ───────────────────────────────────
+qdrant_storage/
+pgdata/
+*.sqlite
+*.db
+
+# ── Secrets ─────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ── Editor and OS ───────────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

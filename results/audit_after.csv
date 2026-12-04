@@ -1,0 +1,3 @@
+file,type,size_mb,pages,segments,chars,chars_per_page,headings,tables,pages_needing_ocr,verdict,flags,error
+corpus/arabic-book.pdf,.pdf,2.94,111,1916,610345,5498.6,1178,0,0,FAIL,FRAGMENTED LAM_ALEF NO_PROBES,
+corpus/arabic-book.txt,.txt,0.12,38,38,67722,1782.2,0,0,0,PASS,,

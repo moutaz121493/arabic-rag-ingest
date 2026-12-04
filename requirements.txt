@@ -1,0 +1,28 @@
+# Core — ingestion, structure, chunking
+pymupdf>=1.24
+python-docx>=1.1
+transformers>=4.40      # real subword token counting (falls back to an estimator)
+pytest>=8.0
+
+# OCR — for PDFs with no text layer, or a broken one
+pytesseract>=0.3.10
+pillow>=10.0
+numpy>=1.24             # adaptive binarization and deskew
+
+# The tesseract BINARY is a separate install:
+#   Windows  https://github.com/UB-Mannheim/tesseract/wiki
+#   Linux    sudo apt install tesseract-ocr
+#   macOS    brew install tesseract
+#
+# Arabic language data is a SECOND, separate step, and the variant matters:
+#   tessdata_fast    1.4 MB   what most OS packages ship — lowest accuracy
+#   tessdata         2.4 MB   balanced
+#   tessdata_best   12.0 MB   highest accuracy — use this one
+#
+#   https://github.com/tesseract-ocr/tessdata_best/raw/main/ara.traineddata
+#   -> C:\Program Files\Tesseract-OCR\tessdata\ara.traineddata
+#
+# Verify with:  tesseract --list-langs     ("ara" must appear)
+
+# Optional
+# docx2pdf              # DOCX->PDF via Microsoft Word, for fixture generation

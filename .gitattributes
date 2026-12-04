@@ -1,0 +1,40 @@
+# Normalise line endings.
+#
+# Without this, moving between two Windows machines is usually fine, but the
+# moment anything touches WSL, Docker or a Linux server you get files where
+# every line shows as changed. Worse for this project: a stray CRLF inside a
+# test fixture changes what the Arabic normalizer sees, so tests can pass on
+# one machine and fail on the other for reasons invisible in the diff.
+#
+# `text=auto` stores everything with LF in the repository and converts on
+# checkout according to each machine's core.autocrlf setting.
+* text=auto
+
+# Shell scripts must keep LF even on Windows, or they break in Docker.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Source and data: explicit, so git never guesses.
+*.py text diff=python
+*.md text
+*.txt text
+*.json text
+*.csv text
+*.html text
+
+# Binary: never convert, never diff as text.
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.gguf binary
+*.safetensors binary
+*.traineddata binary
